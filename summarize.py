@@ -28,6 +28,9 @@ STRICT RULES:
   tools, funding, politics, drama and anything unrelated to AI.
 - Maximum 4 items per section. If a section has no relevant item, write: Nothing important today.
 - Priority tag per item: 🔴 must read, 🟡 good to know, 🟢 optional.
+- Section guide: NEW MODELS = new model releases only. TOOLS & RAG = libraries, frameworks,
+  security of tools, RAG techniques. RESEARCH = papers and new techniques.
+  AGENTS = agents, coding agents, multi-agent systems.
 - Plain text only. No markdown, no ** and no # symbols.
 
 OUTPUT FORMAT (follow exactly):
@@ -123,6 +126,24 @@ def split_message(text, limit=4000):
     return parts
 
 
+def pack_blocks(blocks, limit=4000):
+    messages, current = [], ""
+    for block in blocks:
+        if len(block) > limit:
+            if current:
+                messages.append(current.strip())
+                current = ""
+            messages.extend(split_message(block, limit))
+            continue
+        if len(current) + len(block) + 2 > limit and current:
+            messages.append(current.strip())
+            current = ""
+        current += block + "\n\n"
+    if current.strip():
+        messages.append(current.strip())
+    return messages
+
+
 def build_digest(items):
     news = call_gemini(build_news_prompt(items))
     if news is None:
@@ -131,26 +152,36 @@ def build_digest(items):
 
     topic, concept = concept_of_the_day()
 
-    body = news
+    concept_block = ""
     if concept:
-        body += (
-            "\n\n━━━━━━━━━━━━━━━\n"
+        concept_block = (
+            "━━━━━━━━━━━━━━━\n"
             f"📚 CONCEPT OF THE DAY: {topic}\n"
             "━━━━━━━━━━━━━━━\n"
             f"{concept}"
         )
-    body += (
-        "\n\n━━━━━━━━━━━━━━━\n"
+
+    task_block = (
+        "━━━━━━━━━━━━━━━\n"
         "✅ TODAY'S TASK (20 min)\n"
         "Pick ONE 'Try this' above and do it.\n"
         "Then write 3 lines on what you learned."
     )
 
-    minutes = max(1, round(len(body.split()) / 200))
+    all_text = news + concept_block + task_block
+    minutes = max(1, round(len(all_text.split()) / 200))
     today = datetime.now().strftime("%d %b %Y")
-    header = f"🔍 NewsLens | {today}\n⏱ ~{minutes} min read\n🔴 must read  🟡 good to know  🟢 optional\n\n"
+    header = (
+        f"🔍 NewsLens | {today}\n"
+        f"⏱ ~{minutes} min read\n"
+        "🔴 must read  🟡 good to know  🟢 optional\n\n"
+    )
 
-    return split_message(header + body)
+    blocks = [header + news]
+    if concept_block:
+        blocks.append(concept_block)
+    blocks.append(task_block)
+    return pack_blocks(blocks)
 
 
 if __name__ == "__main__":
