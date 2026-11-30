@@ -199,3 +199,4 @@ if __name__ == "__main__":
         for n, p in enumerate(parts, 1):
             print(f"\n===== MESSAGE {n} | {len(p)} chars =====\n")
             print(p)
+
