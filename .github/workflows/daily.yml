@@ -2,7 +2,7 @@ name: NewsLens Daily
 
 on:
   schedule:
-    - cron: "37 1 * * *"
+    - cron: "40 1 * * *"
   workflow_dispatch:
 
 permissions:
