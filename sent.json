@@ -3,6 +3,7 @@
   "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
   "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
   "https://github.com/needlestack/lest-c64",
+  "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
   "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
   "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
   "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
@@ -25,6 +26,7 @@
   "https://openai.com/index/expanding-ai-access-california-government",
   "https://openai.com/index/how-we-measure-alignment",
   "https://openai.com/index/joint-statement-post-quantum-cryptography",
+  "https://openai.com/index/joint-statement-recent-advances-cryptography",
   "https://openai.com/index/openai-aws-reinvent-2026",
   "https://openai.com/index/people-must-remain-in-control-of-the-future",
   "https://openai.com/index/the-demand-for-frontier-intelligence",
@@ -43,11 +45,15 @@
   "https://simonwillison.net/2026/Dec/4/datasette-lite/",
   "https://simonwillison.net/2026/Dec/4/november/",
   "https://simonwillison.net/2026/Dec/4/talk-python/",
+  "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+  "https://simonwillison.net/2026/Dec/5/datasette-llm/",
+  "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/",
   "https://simonwillison.net/2026/Dec/5/lawrence-lessig/",
   "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
   "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
   "https://simonwillison.net/2026/Nov/29/sqlite-utils/",
   "https://simonwillison.net/2026/Nov/30/week-progress/",
   "https://subq.ai/",
-  "https://weights-as-code.pages.dev/"
+  "https://weights-as-code.pages.dev/",
+  "https://www.anthropic.com/news/joint-statement-cryptography"
 ]
